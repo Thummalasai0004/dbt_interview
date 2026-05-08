@@ -1,0 +1,18 @@
+version: 2
+
+exposures:
+  - name: salesforce_sales_pipeline
+    label: Salesforce pipeline reporting
+    type: dashboard
+    maturity: low
+    description: >
+      Conceptual BI dashboard consuming dimensional facts for pipeline and opportunity history.
+    depends_on:
+      - ref("fct_opportunity")
+      - ref("fct_opportunity_history")
+      - ref("dim_account")
+      - ref("dim_user")
+      - ref("dim_date")
+    owner:
+      name: Analytics engineering candidate
+      email: analytics@example.com

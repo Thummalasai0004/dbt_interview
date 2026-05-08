@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: seed_forecast_category_sort
+    description: Static sort order for Salesforce forecast categories for reporting.
+    columns:
+      - name: forecast_category
+        description: Forecast category label from Salesforce.
+        tests:
+          - not_null
+          - unique
+      - name: sort_order
+        description: Display sort order (ascending).
+        tests:
+          - not_null

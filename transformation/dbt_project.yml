@@ -23,15 +23,33 @@ clean-targets:
 models:
   dbt_interview:
     +database: dbt
+    +persist_docs:
+      relation: true
+      columns: true
     intermediate:
       +materialized: table
       +schema: intermediate
+      +tags: ["intermediate"]
     marts:
       +schema: marts
       +materialized: table
+      +tags: ["marts"]
     staging:
       +schema: staging
       +materialized: view
+      +tags: ["staging"]
+
+seeds:
+  dbt_interview:
+    +database: dbt
+    +schema: seeds
+
+snapshots:
+  dbt_interview:
+    +target_database: dbt
+    +target_schema: snapshots
 
 vars:
   "dbt_date:time_zone": "Europe/Berlin"
+  dim_date_start: "1990-01-01"
+  dim_date_end: "2050-12-31"

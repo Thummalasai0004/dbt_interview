@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_salesforce__users_enriched
+    description: Salesforce users enriched with role metadata for dimensional modeling.
+    columns:
+      - name: user_id
+        description: "{{ doc('user_id') }}"
+        tests:
+          - unique
+          - not_null
+
+  - name: int_salesforce__account_hierarchy
+    description: Non-deleted accounts with optional parent account name resolved.
+    columns:
+      - name: account_id
+        description: "{{ doc('account_id') }}"
+        tests:
+          - unique
+          - not_null
+
+  - name: int_opportunity_history_events
+    description: Opportunity field history with windowed prior values for change analytics.
+    columns:
+      - name: opportunity_history_id
+        description: "{{ doc('opportunity_history_id') }}"
+        tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        description: "{{ doc('opportunity_id') }}"
+        tests:
+          - not_null
+
+  - name: int_case_history_events
+    description: Case status history with lagged status for SLA / progression analysis.
+    columns:
+      - name: case_history_id
+        description: Salesforce Case History surrogate identifier.
+        tests:
+          - unique
+          - not_null
+
+  - name: int_pipeline_daily_totals
+    description: Daily aggregates of pipeline metrics with running totals by stage.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - close_date_day
+              - stage_name
+
+  - name: int_sf_object_row_counts
+    description: >-
+      Per-object row counts generated with a Jinja loop (demonstrates dynamic SQL patterns).
+    columns:
+      - name: salesforce_object_name
+        description: Lowercase Salesforce object API name fragment used in staging refs.
+        tests:
+          - unique
+          - not_null
