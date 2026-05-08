@@ -6,7 +6,7 @@ with source as (
 
 ),
 
-renamed as (
+renamed as (   
 
     select
         id as case_history_id,

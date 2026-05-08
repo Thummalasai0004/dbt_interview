@@ -4,7 +4,7 @@ with source as (
     select * from {{ source('salesforce', 'user_role') }}
 
 ),
-
+ 
 renamed as (
 
     select

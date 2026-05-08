@@ -5,7 +5,7 @@ with source as (
     select * from {{ source('salesforce', 'solution') }}
 
 ),
-
+ 
 renamed as (
 
     select
